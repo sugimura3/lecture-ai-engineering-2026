@@ -75,11 +75,16 @@ Releasing state lock. This may take a few moments...
 - HTTP/2 401
 
 ### STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+
 ```text
 確認せず
 ```
 
 ### 気づき・疑問：
+
+
+
+
 
 ## 宿題
 
