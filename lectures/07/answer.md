@@ -77,11 +77,18 @@ Releasing state lock. This may take a few moments...
 ### STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-確認せず
+2026-12-04T10:05:20.865000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 Using model: us.amazon.nova-lite-v1:0
+2026-12-04T10:05:21.810000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 Bedrock response: {"output": {"message": {"content": [{"text": "申し訳ありませんが、私が提供できる情報は、私が最後に更新された時点の情報に基づいており、リアルタイムの情報を提供できません。具体的な日付を知りたい場合は、お手元のカレンダーや日付表示機能をご確認いただくことをお勧めします。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 9, "outputTokens": 66, "totalTokens": 75, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-04T10:05:21.826000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 REPORT RequestId: 9a695772-a8b8-4a74-bd46-86b9e395a3ea     Duration: 2645.01 ms    Billed Duration: 2972 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 326.16 ms
+2026-12-04T10:05:55.168000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 Using model: us.amazon.nova-lite-v1:0
+2026-12-04T10:05:55.710000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 Bedrock response: {"output": {"message": {"content": [{"text": "申し訳ありませんが、私が提供できる情報は、私が最後に更新された時点の情報に基づいており、リアルタイムの情報を提供できません。具体的な日付を知りたい場合は、お手元のカレンダーや日付表示機能をご確認いただくことをお勧めします。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 93, "outputTokens": 66, "totalTokens": 159, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-04T10:05:55.726000+00:00 2026/12/04/[$LATEST]4a4b62260e15400dba2f9d6d9b6f2956 REPORT RequestId: f81642ab-3174-4c51-aa08-06ced408a138     Duration: 558.22 ms     Billed Duration: 559 ms Memory Size: 128 MB     Max Memory Used: 90 MB
 ```
 
 ### 気づき・疑問：
 
+- 作業自体は、かなりおっかなびっくりでした。
+- かなり能力は劣るようだが、自分専用のLLMがウェブで表示されたのは、刺激的でした。
 
 
 
