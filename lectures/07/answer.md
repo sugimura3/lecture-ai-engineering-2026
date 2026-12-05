@@ -95,6 +95,7 @@ Releasing state lock. This may take a few moments...
 
 
 
+
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
@@ -102,99 +103,69 @@ Releasing state lock. This may take a few moments...
 ### どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - 基礎
 
+
 ### やったこと：
-
-
-
+- 演習をベースに下記「基礎の記録」の４件に取組みました。
 
 
 ### 基礎の記録（動作・公開範囲・構成・月額試算。：
 
-#### 動作：ログで確かめたこと（時刻、使ったモデル、トークン数、実行時間）
+#### ① 動作：ログで確かめたこと（時刻、使ったモデル、トークン数、実行時間）
 
-|時刻|2026年12月5日　07:08:40|
+|ログで確認すること|回答|
 |:----|:----|
+|時刻|2026年12月5日　07:08:40|
 |使ったモデル|us.amazon.nova-lite-v1:0|
-|トークン数|"inputTokens": 12,<br> "outputTokens": 80|
+|トークン数|"inputTokens": 12,<br>"outputTokens": 80|
 |実行時間|Duration: 3130.26 ms|
 
 
-#### 公開範囲：画面の URL・API・サインアップを、誰が使えるか。ログインしないと何ができないか
 
-|画面の URLを、誰が使えるか。|URLを知っているだけではチャット機能を利用できず、登録済みの利用者としてログインする必要がある。|
+#### ② 公開範囲：画面の URL・API・サインアップを、誰が使えるか。ログインしないと何ができないか
+
+|質問|回答|
 |:----|:----|
+|画面の URLを、誰が使えるか。|URLを知っているだけではチャット機能を利用できず、登録済みの利用者としてログインする必要がある。|
 |APIを、誰が使えるか。|APIを直接呼び出しても、認証トークンがなければ401（認証エラー）となる。|
 |サインアップを、誰が使えるか。|メールアドレス・パスワードを入力することで、利用可能となる。|
 |ログインしないと何ができないか|上記のような処理が必要で、各手続きが必要となる。|
 
 
 
-
-#### 構成：「演習で作るアプリ」の表の役割が、どのリソースにあたるか（terraform state list で一覧を表示できます）
-
-```text
-terraform state list　で以下が表示された。
-
-data.archive_file.chat_lambda
-data.aws_caller_identity.current
-data.aws_cloudfront_cache_policy.caching_optimized
-data.aws_cloudfront_response_headers_policy.security_headers
-data.aws_iam_policy_document.chat_lambda_bedrock
-data.aws_iam_policy_document.lambda_assume_role
-data.aws_iam_policy_document.website_bucket
-data.aws_region.current
-aws_api_gateway_authorizer.cognito
-aws_api_gateway_deployment.chatbot
-aws_api_gateway_gateway_response.cors["DEFAULT_4XX"]
-aws_api_gateway_gateway_response.cors["DEFAULT_5XX"]
-aws_api_gateway_integration.chat_post
-aws_api_gateway_integration.options["chat"]
-aws_api_gateway_integration.options["root"]
-aws_api_gateway_integration_response.options["chat"]
-aws_api_gateway_integration_response.options["root"]
-aws_api_gateway_method.chat_post
-aws_api_gateway_method.options["chat"]
-aws_api_gateway_method.options["root"]
-aws_api_gateway_method_response.options["chat"]
-aws_api_gateway_method_response.options["root"]
-aws_api_gateway_resource.chat
-aws_api_gateway_rest_api.chatbot
-aws_api_gateway_stage.prod
-aws_cloudfront_distribution.website
-aws_cloudfront_origin_access_control.website
-aws_cloudwatch_log_group.chat_lambda
-aws_cognito_user.allowed[0]
-aws_cognito_user_pool.chatbot
-aws_cognito_user_pool_client.chatbot
-aws_iam_role.chat_lambda
-aws_iam_role_policy.chat_lambda_bedrock
-aws_iam_role_policy_attachment.chat_lambda_basic
-aws_lambda_function.chat
-aws_lambda_permission.api_gateway
-aws_s3_bucket.website
-aws_s3_bucket_cors_configuration.website
-aws_s3_bucket_policy.website
-aws_s3_bucket_public_access_block.website
-aws_s3_object.config_js
-aws_s3_object.frontend["assets/index-CcxwEGk7.css"]
-aws_s3_object.frontend["assets/index-Y9S7VBKr.js"]
-aws_s3_object.index_html
-```
+#### ③ 構成：「演習で作るアプリ」の表の役割が、どのリソースにあたるか（terraform state list で一覧を表示できます）
 
 
-#### 月額試算
+- terraform state list　から、Quriを使って、整理してもらったのが下表です。
+
+|構成表の役割|関連するTerraformリソース|
+|:----|:----|
+|画面配信|aws_cloudfront_distribution.website|
+|画面ファイル保存|aws_s3_bucket.website、<br>aws_s3_object...|
+|認証|aws_cognito_user_pool.chatbot、<br>aws_cognito_user_pool_client.chatbot|
+|API|aws_api_gateway_rest_api.chatbot|
+|API認証|aws_api_gateway_authorizer.cognito|
+|アプリ処理|aws_lambda_function.chat|
+|ログ|aws_cloudwatch_log_group.chat_lambda|
+|Bedrock利用権限|aws_iam_role_policy.chat_lambda_bedrock|
+
+
+
+#### ④ 月額試算
 
 |1 か月の質問数を仮定|利用者 100 人 × 1 日 10 回 × 20 日 = 20,000 回|
-|:----|:----|
-|1 回あたりの入力のトークン数|inputTokens": 12<br>1 回あたりの出力のトークン数	"outputTokens": 80<br>使ったモデル（us.amazon.nova-lite-v1:0）の入力の単価	"Price per 1M input tokens<br>USD 0.06|
+|1 回あたりの入力のトークン数|inputTokens ＝ 12|
+|1 回あたりの出力のトークン数|outputTokens ＝ 80|
+|使ったモデル（us.amazon.nova-lite-v1:0）の入力の単価|Price per 1M input tokens<br>USD 0.06|
 |使ったモデル（us.amazon.nova-lite-v1:0）の出力の単価|Price per 1M output tokens<br>USD 0.24|
-|推論の月額|0.3984|
+|推論の月額|USD 0.3984|
+
 
 
 ### AI ツールを使った箇所と、自分で確かめた範囲：
 
 - 演習は、講座の録画を見直して、なんとか作業が出来ました。
 - 宿題は、「日本語が通じない」ので、Quriに何度か問い合わせをしました。その後、自分で考えた結果についても、Quriで確認し、回答を見直した個所もあります。
+- 「③構成」については、全面的にQuriに協力してもらいました。
 
 
 ### 気づき・疑問：
