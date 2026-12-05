@@ -152,13 +152,14 @@ Releasing state lock. This may take a few moments...
 
 #### ④ 月額試算
 
+|項目|数値|
+|:----|:----|
 |1 か月の質問数を仮定|利用者 100 人 × 1 日 10 回 × 20 日 = 20,000 回|
 |1 回あたりの入力のトークン数|inputTokens ＝ 12|
 |1 回あたりの出力のトークン数|outputTokens ＝ 80|
 |使ったモデル（us.amazon.nova-lite-v1:0）の入力の単価|Price per 1M input tokens<br>USD 0.06|
 |使ったモデル（us.amazon.nova-lite-v1:0）の出力の単価|Price per 1M output tokens<br>USD 0.24|
 |推論の月額|USD 0.3984|
-
 
 
 ### AI ツールを使った箇所と、自分で確かめた範囲：
